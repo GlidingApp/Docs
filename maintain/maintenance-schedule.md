@@ -26,7 +26,7 @@ Maintenance can be scheduled on multiple **interval types** simultaneously. The 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
 | **Date Interval** | Calendar-based interval in months. System calculates next due date by adding months to current date. Set alert period in days before due date. | 12 months for annual ARC |
-| **Launches Interval** | Launch-based interval. Requires part with in-service lifetime tracking enabled. System compares current launches against next due value. | 2,000 launches for nose hook replacement |
+| **Launches Interval** | Launch-based interval. Requires part with in-service lifetime tracking enabled. System compares current launches against next due value. Optionally restrict to selected start methods (empty is all); the initial balance always counts in full. | 2,000 winch launches for nose hook replacement |
 | **Hours Interval** | Flight time interval in hours. Requires part with in-service lifetime tracking. System accumulates flight time from logbook and compares to limit. | 3,000 hour hull maintenance interval |
 | **Motor Hours Interval** | Motor running time for powered aircraft. Requires part tracking motor hours from inspection records. | 30 hour overhaul of propeller |
 
