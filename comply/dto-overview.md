@@ -61,6 +61,12 @@ Training programs follow EASA/UK SFCL syllabus requirements and can be imported 
 
 The system tracks program version for curriculum updates and links programs to EASA training types for compliance reporting. Instructors mark competencies as achieved, and specific competencies can trigger automatic recency activation when they link to license privileges. See [DTO Progression Cards](/pages/train/dto-progression-cards) for complete training program documentation.
 
+### 7. Club Recency Rules
+
+Beyond the regulatory recency, a club can add its own local requirements that are linked to a competency, for example a checkflight every 2 months for solo students, a checkflight on the first flight of the year, or a flight on a specific aircraft in the last 90 days before flying cross-country. A rule only applies to members who hold the linked competency, and uses flight filters to select which flights count.
+
+Each rule has a name, a short tag, and a description that members can read. Rules are non-blocking: members and instructors see a warning on the dashboard and in the registration list, but it does not affect the regulatory recency or require authorisation. Members receive a reminder email once a rule has expired.
+
 ## Admin Actions
 
 ### Verify Medical Certificate
@@ -101,3 +107,4 @@ The system tracks program version for curriculum updates and links programs to E
 3. **Enabled (default for club two-seaters):** Any flight with instructor as PIC and second occupant automatically receives FIS designation
 4. **Disabled:** Flights require manual FIS designation or are not counted toward instructor recency
 5. Setting affects automatic recency calculations and training record generation
+
