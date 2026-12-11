@@ -34,6 +34,8 @@ Prepaid products credit voucher balances but do not automatically deduct flight 
 
 **Custom questions** (extras) collect additional information during checkout beyond standard contact fields. Common use cases include passenger weight for weight-and-balance calculations, experience level for instruction planning, medical conditions for safety awareness, or special requirements for accommodation. Collected data is displayed in admin voucher details via ExtrasDescription component. Flight administrators review this information before the scheduled flight.
 
+The question (label) and the description of a custom question support markdown. A plain URL such as `https://www.example.com/terms` becomes a clickable link, and `[terms and conditions](https://www.example.com/terms)` shows a readable link text. Links open in a new tab, so customers do not lose their entered data. This is useful for questions like "I accept the terms and conditions".
+
 ### 7. Voucher-to-Flight Connection
 
 **Voucher-to-flight connection** links purchased vouchers to actual flight records. Flight administrators open the voucher selector in flight administration (available during flight editing), search active vouchers by name or timeslot, and select the matching voucher. This connection triggers post-paid product calculations during nightly billing. Connected vouchers display in flight details showing name, phone, reserved timeslot, remaining balance, and any custom question responses. Administrators can disconnect vouchers to reassign or correct errors.
