@@ -22,17 +22,20 @@ Individual competencies support detailed descriptions, validity periods, and his
 
 ### 3. Scoring Methods
 
-Three scoring methods determine how instructors record competency achievement. Each competency has one method configured:
+Four scoring methods determine how instructors record competency achievement. Each competency has one method configured:
 
 | Parameter    | Description                              | Example                                                                                      |
 | ------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Pass/No Pass | Simple achieved checkbox                 | Medical certificate verification, theory exam completion                                     |
+| Pass/No Pass | Simple achieved checkbox                 | Medical certificate verification                                                             |
 | Rank         | 1-5 star rating scale                    | Flight maneuvers requiring skill assessment (typically 3+ stars indicates pass)              |
 | BD-Rank      | Briefing → Demo → 1-5 rating progression | Complex procedures where instructor first briefs, then demonstrates, before student practice |
+| Theory       | Practice exam, then up to 4 attempts     | The 9 SPL theory exams (SFCL.135)                                                            |
 
 The scoring method appears in the competency modal when instructors click competency names. Pass/No Pass scoring shows a single checkbox, rank scoring displays star selection, and BD Rank scoring shows stage selection (Briefing/Demo) followed by star rating once the student progresses beyond demonstration.
 
 The option to add a remark can also be turned on per competency.
+
+**Theory scoring** follows SFCL.135. The instructor registers the practice exam (the DTO recommendation, valid for 12 months) and then each attempt as passed or failed, with a maximum of four attempts per subject. The first attempt starts the 18-month period to pass all subjects; after the last subject is passed, 24 months remain to complete the practical training (36 months for UK clubs, per the UK SFCL.135 amendment of 15 September 2025). Both deadlines show in the recency tab and on the student dashboard. The BGA and KNVvL templates use theory scoring; for other programs, set the scoring of the theory exams to **Theory**.
 
 ### 4. EASA Recency Integration
 

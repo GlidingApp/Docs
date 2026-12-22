@@ -36,7 +36,7 @@ Individual competencies support extensive configuration controlling how achievem
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
-| scoring | boolean, rank (1-5), or BD rank (briefing/demo/rank) | boolean for (licence) privileges, rank for skill assessment |
+| scoring | boolean, rank (1-5), BD rank (briefing/demo/rank), or theory (practice exam and up to 4 attempts, SFCL.135) | boolean for (licence) privileges, rank for skill assessment, theory for the SPL theory exams |
 | remark | Requires instructor comment when marking achieved | true for training flights needing debrief notes |
 | Recency key | Activates EASA (or UK SFCL) recency tracking | winch, aerotow, passenger (see recency keys) |
 | Group | Assigns permission group upon achievement | Active glider pilot, Solo, winch operator |
