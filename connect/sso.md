@@ -50,6 +50,7 @@ A client secret must never be placed in browser code. The secret is shown once w
 | **Data to share** | Scopes the application may request | profile, email, groups |
 | **Allowed groups** | Only members of these groups may sign in. Empty allows all members. | "Instructors" |
 | **Own application** | Skips the approval screen for applications of the club itself | Off |
+| **Show as link in the menu** | Adds a link to the website in the menu of the GlidingApp, with a menu title and the address of the website | "Club page", `https://www.clubspecificpage.com` |
 
 ### 5. Data scopes
 
@@ -58,7 +59,7 @@ The application requests scopes at sign-in. It only receives scopes that are ena
 | Scope | Data returned |
 |---|---|
 | `openid` | Unique member identifier. Always included. |
-| `profile` | Name, first name, last name, language |
+| `profile` | Name, first name, last name, language, member UUID |
 | `email` | Email address |
 | `groups` | Names of the groups the member belongs to |
 | `membership` | Membership type, member number, home club |
@@ -71,7 +72,7 @@ Share only what the website needs. The `membership` and `currency` scopes contai
 | Claim | Scope | Description |
 |---|---|---|
 | `sub` | `openid` | Unique member identifier, stable per club |
-| `name`, `given_name`, `family_name`, `locale` | `profile` | Name and language |
+| `uuid`, `name`, `given_name`, `family_name`, `locale` | `profile` | Member UUID, name and language |
 | `email` | `email` | Email address |
 | `groups` | `groups` | List of group names |
 | `membership_type`, `member_number`, `home_club` | `membership` | Membership details |

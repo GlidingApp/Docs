@@ -30,11 +30,17 @@ The GlidingApp **Financial plan** establishes member billing, payment collection
 
 Besides the Excel report, GlidingApp exports a **Xero Journal summary**: a CSV file in Xero's manual journal import format. It does not export each transaction. Instead, a period is summarized into balanced double-entry journals, where the amounts are summed per account and tax rate. A week with hundreds of flights, payments and fees therefore becomes a few dozen lines in Xero. The Excel export contains the journal worksheets which includes a check table that proves total debits equal total credits, and that the member mutations in the journal match the user_balances worksheet. This provides a complete auditable datatrail.
 
-Lines are booked to the ledger accounts of your own chart of accounts. Revenue and expense lines use the **Ledger account** of each product, and the system accounts (member receivables, bank, payment clearing, payments in transit, VAT payable, VAT receivable and manual adjustments) use the **Default ledger accounts** card in **Financial** → **Settings**. Note: Each of these default accounts needs a ledger code before the export can be downloaded. Products without a ledger account are exported with an empty account code, which Xero rejects on import, so fill this in for every product.
+Lines are booked to the ledger accounts of your own chart of accounts. Revenue and expense lines use the **Ledger account** of each product, and the system accounts (member receivables, bank, payment clearing, payments in transit, VAT payable, VAT receivable and uncategorized transactions) use the **Default ledger accounts** card in **Financial** → **Settings**. Note: Each of these default accounts needs a ledger code before the export can be downloaded. Products without a ledger account are exported with an empty account code, which Xero rejects on import, so fill this in for every product.
 
 The values are exported **excluding VAT**. Each revenue or expense line carries the net amount and the name of the Xero tax rate, such as "20% (VAT on Income)", "Zero Rated Income", "Exempt Income" or "No VAT" (and the "Expenses" variants for declarations). Xero calculates and books the VAT itself. The member receivable is exported as two rows, a **Total net amount** and a **Total tax amount**, so that the journal balances once Xero has added the VAT. This means the rows in the file do not sum to zero by themselves; they sum to the VAT that Xero adds on import. The tax rate names must match the tax rates in your Xero organisation exactly, and are translated into the language of your club.
 
 To import the file in Xero, open **Reporting** → **All reports** → **Journal Report** → **Go to manual journals** → **Import**, select the file, click **Import** and then **Complete Import**. The journals are created as drafts. The **Amounts are** setting is not part of the CSV file, so check on a draft that it reads **Tax Exclusive**; if it shows **No Tax** or **Tax Inclusive**, change it to **Tax Exclusive** before posting, otherwise Xero cannot apply the tax rates and the amounts will not balance. Review the drafts and post them.
+
+#### Export to Sage
+
+For Sage 50 Accounts (UK), GlidingApp exports a **Sage Journal summary**: a CSV file for the Sage audit trail import. Like the Xero export, a period is summarized into balanced journals with the amounts summed per ledger account. Each row is one journal line: **Type** is `JD` (debit) or `JC` (credit), **Nominal A/C Ref** is the ledger code, and **Net Amount** is always positive. The **Tax Code** is `T9` and the **Tax Amount** `0.00` on every row, because Sage does not calculate the VAT on a journal.
+
+Unlike Xero, the VAT is therefore booked on separate lines on your VAT payable and VAT receivable accounts, and the revenue and expense lines carry the amounts excluding VAT. Ledger codes are set the same way as for Xero: use the **Default ledger accounts** card in **Financial** → **Settings** and the **Ledger account** of each product. Every code must exist as a nominal code in Sage, and codes that are missing make the import fail. Sage may refuse journals on its debtors control account, so map the member receivables default account to a regular nominal code if that happens.
 
 #### Period closure
 
@@ -152,15 +158,17 @@ Members retain right to dispute SEPA direct debits for 8 weeks after settlement 
 2. Click a pending declaration to view the member's remark and evidence file
 3. Adjust the amount if required, then click **Approve** to book the amount on the member's account, or **Reject** to set the amount to 0
 
-### Export a Journal to Xero
+### Export a Journal to Xero or Sage
 
-**What:** Download the journal summary of a period and import it into Xero  
-**When:** After each period (for example weekly or monthly) that you want to book in Xero  
+**What:** Download the journal summary of a period and import it into Xero or Sage 50 Accounts (UK)  
+**When:** After each period (for example weekly or monthly) that you want to book in your accounting software  
 **Permission:** "Edit financial"
 
 **How:**
-1. **Financial** → **Settings** → **Default ledger accounts**: fill in the ledger code for each default account, and make sure every product has a **Ledger account**
+1. **Financial** → **Settings** → **Default ledger accounts**: fill in the ledger code (Sage: nominal code) for each default account, and make sure every product has a **Ledger account**
 2. **Financial** → **Settings** → **Reports**: select year, month, week or a date range
-3. Click **Xero Journal summary** to download the CSV file. If a default ledger code is missing, an error lists the accounts to complete
-4. In Xero, import the file via **Journal Report** → **Go to manual journals** → **Import**, check that **Amounts are** is **Tax Exclusive**, and post the drafts
+3. Click **Xero Journal summary** or **Sage Journal summary** to download the CSV file. If a default ledger code is missing, an error lists the accounts to complete
+4. Import the file:
+   - **Xero**: **Journal Report** → **Go to manual journals** → **Import**, check that **Amounts are** is **Tax Exclusive**, and post the drafts
+   - **Sage**: **File** → **Import** → **Audit Trail Transactions** → **Comma-separated**
 5. In GlidingApp, set **Closed until** under **Close transactions** to the day after the exported period
