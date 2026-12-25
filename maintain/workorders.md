@@ -36,6 +36,10 @@ Tasks have **restriction** settings controlling who can sign them off. Restricti
 
 Workorders can link to equipment documents (maintenance manuals, service bulletins, parts documentation) for reference during execution. When tasks are deferred or work is incomplete, **limitations** must be documented explaining what was not completed and any operating restrictions. Document links provide technicians quick access to procedures and specifications. Limitations are mandatory when completing a workorder with unsigned tasks - they document what was deferred, why, and any restrictions on aircraft operation until the work is completed. Limitations appear on the CRS and affect equipment availability status.
 
+### 7. Task Results and Stickers
+
+Each task is signed off with a result: **OK**, **Not OK** or **N/A**. Not OK requires a remark and shows on the CRS, and the sign-off date can be backdated when work was done earlier. After completion, **Print CRS sticker** creates a small sticker for the aircraft logbook: technicians get the Part-ML version, pilot-owners the limited pilot-owner maintenance version, which is blocked when the workorder contains tasks restricted to technicians. Parts with lifetime tracking can also print a **logbook closure sticker** with the totals at that date, optionally with a QR code that opens the digital logbook of the aircraft. The QR code can be switched off per aircraft.
+
 ## Admin actions
 
 ### Complete workorder and generate CRS

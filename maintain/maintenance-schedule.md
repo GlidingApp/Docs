@@ -34,6 +34,10 @@ Maintenance can be scheduled on multiple **interval types** simultaneously. The 
 
 Maintenance programs contain pre-defined task lists that specify the work to be performed. Tasks can be hierarchical (grouped under headings) and include descriptions, restrictions (who can sign off), critical flags, and documentation requirements. Tasks are copied from templates or created manually. When adding a maintenance program, select from existing templates (previously created programs on other aircraft) or import from shared drive. Tasks define the scope of work for workorder execution. Tasks can require remarks, photos, or measurements.
 
+### 5. Maintenance Statement
+
+In edit mode of the maintenance tab, **Print statement** creates a one-page statement for the aircraft logbook. Select the maintenance programs to include, check the name and AML number, and download the PDF. It lists the next due limit per type (date, launches, hours, motor hours) at the top, followed by all selected programs sorted by what expires first. The document is meant to be printed and signed by hand: it is not stored in the documents library, and has no digital signature. When an aircraft is exported, a statement with all active programs is added to the archive.
+
 ## Admin actions
 
 ### Import maintenance program from shared drive

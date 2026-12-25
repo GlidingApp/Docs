@@ -41,6 +41,19 @@ Parts can link to equipment documents, particularly EASA Form-1 (Authorized Rele
 
 The system uses **Master Part** designations ('hull', 'engine', 'propeller') for key aircraft components that appear on Certificate Release to Service (CRS) documents. When loading default parts for an aircraft, the system automatically creates these master parts with proper tracking configuration. The 'Load Default Parts' function reads aircraft configuration from registration data and creates the appropriate structure. For pure gliders, only the hull is created. For motorised aircraft, engine and propeller parts are added automatically. This ensures consistent part structure across all equipment.
 
+### 8. Component History
+
+Every installation, removal, move, overhaul (revision) and logbook closure of a part is logged as an event with the date, the user and the totals of the part at that moment. A revision resets the counters of the part from the chosen date, while the totals from before the revision stay in the history. The history shows the full lifetime of a component, also after it moves between aircraft.
+
+### 9. Form 1 and Equipment List
+
+After maintenance of a component, open the part and choose **Create Form 1** to generate an EASA Form 1 release certificate (not available for the aircraft itself). The form is prefilled with the part data and the club details. Fill in the authority (block 1) and approval number (block 14c) once, and tick *save as club setting*; both can also be edited under **Club settings → Basics**. Choose between:
+
+- **Digital signing**: for technicians, the name and AML number are printed as the signature and the PDF is stored under the documents of the part
+- **Print and sign by hand**: an unsigned PDF is downloaded and not stored, to print, sign and scan
+
+Every Form 1 gets a tracking number per year (for example `00012 /26`). In edit mode of the parts tab, **Print inventory list** creates a printable list of all installed parts marked as MEL, with name, type and serial number, to place in the aircraft logbook.
+
 ## Admin actions
 
 ### Load default parts for aircraft
